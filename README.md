@@ -1,8 +1,47 @@
 # Early Sketch Recognition
 
-An APS360 progress-report experiment on classifying unfinished sketches from
-ten Quick, Draw! categories. The baseline sees a grayscale image. The second
-model also reads the pen movement sequence through a GRU.
+An APS360 project on classifying unfinished sketches from ten Quick, Draw!
+categories. The baseline sees a grayscale image, and the second model also
+reads the pen movements through a GRU.
+
+## Final report results
+
+The final run trained each model for 12 epochs on 20,000 source drawings and
+used 3,000 validation drawings to select a checkpoint. The selected models
+were then tested on 5,000 previously unused drawings (500 per class) from the
+official test split, with each drawing presented at four completion levels.
+
+| Points visible | CNN top-1 | CNN + GRU top-1 | CNN top-3 | CNN + GRU top-3 |
+| --- | ---: | ---: | ---: | ---: |
+| 25% | 48.28% | 52.36% | 77.72% | 80.42% |
+| 50% | 63.28% | 68.36% | 88.30% | 91.64% |
+| 75% | 74.02% | 78.68% | 93.00% | 95.20% |
+| 100% | 74.74% | 82.26% | 92.54% | 95.88% |
+
+Install the dependencies below, then run these commands from the repository
+root. The first command downloads the official archives if needed. Use an
+empty output directory when repeating training.
+
+```bash
+python train_sketch_models.py --download --data quickdraw --device cpu \
+  --output rerun-final/development --train-per-class 2000 \
+  --valid-per-class 300 --epochs 12 --seed 361
+
+python evaluate_final.py --data quickdraw --manifest pilot_manifest.csv \
+  --development rerun-final/development --output rerun-final/test
+
+python build_final_evidence.py --development rerun-final/development \
+  --test rerun-final/test --output rerun-final/figures
+```
+
+The evaluation script records the selected checkpoint hashes, the test sample
+indices, and both models' predictions. It also runs the shuffled stroke order
+comparison. The saved summaries are [final_test_metrics.json](final_test_metrics.json)
+and [final_validation_metrics.json](final_validation_metrics.json). The
+`experiment/` directory and its example inference weights are from the pilot
+described below.
+
+## Progress-report pilot
 
 Both models were trained on 10,000 source drawings for six epochs and evaluated
 on the same 2,000 validation drawings at each completion level. The pilot's

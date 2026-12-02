@@ -1,0 +1,404 @@
+{
+  "test_seed": 2026,
+  "test_per_class": 500,
+  "screening_skips": {},
+  "held_out": {
+    "cnn": [
+      {
+        "completion": 25,
+        "n": 5000,
+        "top1_correct": 2414,
+        "top3_correct": 3886,
+        "top1_pct": 48.28,
+        "top3_pct": 77.72,
+        "loss": 1.4746370876312256
+      },
+      {
+        "completion": 50,
+        "n": 5000,
+        "top1_correct": 3164,
+        "top3_correct": 4415,
+        "top1_pct": 63.28,
+        "top3_pct": 88.3,
+        "loss": 1.083118046760559
+      },
+      {
+        "completion": 75,
+        "n": 5000,
+        "top1_correct": 3701,
+        "top3_correct": 4650,
+        "top1_pct": 74.02,
+        "top3_pct": 93.0,
+        "loss": 0.8126446749687195
+      },
+      {
+        "completion": 100,
+        "n": 5000,
+        "top1_correct": 3737,
+        "top3_correct": 4627,
+        "top1_pct": 74.74,
+        "top3_pct": 92.54,
+        "loss": 0.7995112701416016
+      }
+    ],
+    "cnn_gru": [
+      {
+        "completion": 25,
+        "n": 5000,
+        "top1_correct": 2618,
+        "top3_correct": 4021,
+        "top1_pct": 52.36,
+        "top3_pct": 80.42,
+        "loss": 1.3961790634155273
+      },
+      {
+        "completion": 50,
+        "n": 5000,
+        "top1_correct": 3418,
+        "top3_correct": 4582,
+        "top1_pct": 68.36,
+        "top3_pct": 91.64,
+        "loss": 0.9428724655151367
+      },
+      {
+        "completion": 75,
+        "n": 5000,
+        "top1_correct": 3934,
+        "top3_correct": 4760,
+        "top1_pct": 78.68,
+        "top3_pct": 95.2,
+        "loss": 0.6819083040714264
+      },
+      {
+        "completion": 100,
+        "n": 5000,
+        "top1_correct": 4113,
+        "top3_correct": 4794,
+        "top1_pct": 82.26,
+        "top3_pct": 95.88,
+        "loss": 0.5645171276569366
+      }
+    ],
+    "cnn_gru_shuffled": [
+      {
+        "completion": 25,
+        "n": 5000,
+        "top1_correct": 2269,
+        "top3_correct": 3793,
+        "top1_pct": 45.38,
+        "top3_pct": 75.86,
+        "loss": 1.597072657585144
+      },
+      {
+        "completion": 50,
+        "n": 5000,
+        "top1_correct": 3194,
+        "top3_correct": 4463,
+        "top1_pct": 63.88,
+        "top3_pct": 89.26,
+        "loss": 1.0808831619262695
+      },
+      {
+        "completion": 75,
+        "n": 5000,
+        "top1_correct": 3650,
+        "top3_correct": 4653,
+        "top1_pct": 73.0,
+        "top3_pct": 93.06,
+        "loss": 0.8328723718643188
+      },
+      {
+        "completion": 100,
+        "n": 5000,
+        "top1_correct": 3442,
+        "top3_correct": 4492,
+        "top1_pct": 68.84,
+        "top3_pct": 89.84,
+        "loss": 0.967154055404663
+      }
+    ]
+  },
+  "paired_gaps": {
+    "per_level": [
+      {
+        "completion": 25,
+        "delta": 4.08,
+        "interval": [
+          2.9795,
+          5.220499999999997
+        ]
+      },
+      {
+        "completion": 50,
+        "delta": 5.08,
+        "interval": [
+          3.8195,
+          6.340499999999997
+        ]
+      },
+      {
+        "completion": 75,
+        "delta": 4.66,
+        "interval": [
+          3.46,
+          5.8
+        ]
+      },
+      {
+        "completion": 100,
+        "delta": 7.5200000000000005,
+        "interval": [
+          6.4195,
+          8.600499999999997
+        ]
+      }
+    ],
+    "mean_delta": 5.335,
+    "mean_interval": [
+      4.645,
+      6.000125
+    ]
+  },
+  "qualitative_selection": "First by class and row index among 50% improvements after a 25% error; then the first different-class 50% regression where the GRU was also wrong at 25% and 100%.",
+  "cases": [
+    {
+      "name": "airplane",
+      "test_index": 10,
+      "views": {
+        "25": {
+          "cnn": [
+            "airplane",
+            "bicycle",
+            "car"
+          ],
+          "cnn_gru": [
+            "car",
+            "airplane",
+            "bicycle"
+          ]
+        },
+        "50": {
+          "cnn": [
+            "car",
+            "dog",
+            "bicycle"
+          ],
+          "cnn_gru": [
+            "airplane",
+            "car",
+            "dog"
+          ]
+        },
+        "100": {
+          "cnn": [
+            "car",
+            "airplane",
+            "dog"
+          ],
+          "cnn_gru": [
+            "airplane",
+            "car",
+            "dog"
+          ]
+        }
+      }
+    },
+    {
+      "name": "bicycle",
+      "test_index": 47,
+      "views": {
+        "25": {
+          "cnn": [
+            "car",
+            "airplane",
+            "bicycle"
+          ],
+          "cnn_gru": [
+            "car",
+            "bicycle",
+            "airplane"
+          ]
+        },
+        "50": {
+          "cnn": [
+            "bicycle",
+            "car",
+            "flower"
+          ],
+          "cnn_gru": [
+            "car",
+            "bicycle",
+            "dog"
+          ]
+        },
+        "100": {
+          "cnn": [
+            "bicycle",
+            "dog",
+            "car"
+          ],
+          "cnn_gru": [
+            "dog",
+            "bicycle",
+            "cat"
+          ]
+        }
+      }
+    }
+  ],
+  "top1_at_25_by_class": [
+    {
+      "class": "airplane",
+      "cnn": 62.2,
+      "cnn_gru": 63.800000000000004,
+      "common_gru_errors": [
+        [
+          "fish",
+          76
+        ],
+        [
+          "house",
+          53
+        ]
+      ]
+    },
+    {
+      "class": "apple",
+      "cnn": 75.2,
+      "cnn_gru": 80.60000000000001,
+      "common_gru_errors": [
+        [
+          "fish",
+          69
+        ],
+        [
+          "house",
+          14
+        ]
+      ]
+    },
+    {
+      "class": "bicycle",
+      "cnn": 34.0,
+      "cnn_gru": 42.6,
+      "common_gru_errors": [
+        [
+          "apple",
+          151
+        ],
+        [
+          "fish",
+          33
+        ]
+      ]
+    },
+    {
+      "class": "car",
+      "cnn": 46.800000000000004,
+      "cnn_gru": 50.8,
+      "common_gru_errors": [
+        [
+          "bicycle",
+          60
+        ],
+        [
+          "airplane",
+          58
+        ]
+      ]
+    },
+    {
+      "class": "cat",
+      "cnn": 8.0,
+      "cnn_gru": 16.400000000000002,
+      "common_gru_errors": [
+        [
+          "apple",
+          152
+        ],
+        [
+          "fish",
+          82
+        ]
+      ]
+    },
+    {
+      "class": "dog",
+      "cnn": 6.800000000000001,
+      "cnn_gru": 10.6,
+      "common_gru_errors": [
+        [
+          "apple",
+          103
+        ],
+        [
+          "bicycle",
+          86
+        ]
+      ]
+    },
+    {
+      "class": "fish",
+      "cnn": 68.60000000000001,
+      "cnn_gru": 68.2,
+      "common_gru_errors": [
+        [
+          "apple",
+          75
+        ],
+        [
+          "house",
+          48
+        ]
+      ]
+    },
+    {
+      "class": "flower",
+      "cnn": 44.800000000000004,
+      "cnn_gru": 43.8,
+      "common_gru_errors": [
+        [
+          "apple",
+          61
+        ],
+        [
+          "bicycle",
+          57
+        ]
+      ]
+    },
+    {
+      "class": "house",
+      "cnn": 73.0,
+      "cnn_gru": 79.80000000000001,
+      "common_gru_errors": [
+        [
+          "airplane",
+          36
+        ],
+        [
+          "fish",
+          28
+        ]
+      ]
+    },
+    {
+      "class": "tree",
+      "cnn": 63.4,
+      "cnn_gru": 67.0,
+      "common_gru_errors": [
+        [
+          "house",
+          52
+        ],
+        [
+          "apple",
+          36
+        ]
+      ]
+    }
+  ],
+  "shuffling_seed": 914,
+  "bootstrap_seed": 548,
+  "bootstrap_replicates": 2000
+}
