@@ -25,6 +25,16 @@ python -m scripts.build_final_evidence --development rerun-final/development \
 
 The evaluator saves the selected checkpoint hashes, test scores, source indices, and both models' predictions. It also runs the shuffled stroke order comparison. The reported summaries are [validation metrics](../results/quickdraw/final_validation_metrics.json) and [test metrics](../results/quickdraw/final_test_metrics.json). This repository contains the training scripts and summaries; running training creates the checkpoint files.
 
+### Figure 2: drawing progress
+
+Once the Quick, Draw! archives have been downloaded, generate the four cat sketches shown in Figure 2:
+
+```sh
+python -m scripts.prepare_sketches data/quickdraw rerun-final/prep
+```
+
+The output includes `cat_25.png`, `cat_50.png`, `cat_75.png`, and `cat_100.png`, plus the source sketch index in `example.txt`. The command also regenerates the sampling manifest in the output directory; it does not replace the repository's saved manifest.
+
 ## TU-Berlin
 
 Follow the [external test instructions](TU_Berlin_External_Test.md#reproduce) to download the pinned SVG data and test the two frozen models. With the data under `data/tu_berlin/` and the primary external test results under `rerun-tu-berlin/`, run the point spacing check:
