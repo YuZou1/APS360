@@ -41,6 +41,14 @@ and [final_validation_metrics.json](final_validation_metrics.json). The
 `experiment/` directory and its example inference weights are from the pilot
 described below.
 
+## External test: TU-Berlin
+
+The final checkpoints were also evaluated on 640 independently collected
+TU-Berlin sketches (80 per class across eight shared categories). At 25%
+completion, the CNN reached 53.28% top-1 accuracy, versus 47.34% for CNN +
+GRU, so the early improvement on Quick, Draw! did not carry over to this test.
+See the [test setup, results, and reproduction commands](TU_Berlin_External_Test.md).
+
 ## Progress-report pilot
 
 Both models were trained on 10,000 source drawings for six epochs and evaluated

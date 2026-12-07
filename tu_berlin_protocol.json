@@ -1,0 +1,50 @@
+{
+  "dataset_mirror": "kmewhort/tu-berlin-svgs",
+  "revision": "8a57a3124b980bf171ddeaecb5fb2b7a39374689",
+  "inputs_sha256": {
+    "train.parquet": "83f61c1112d7b558ba5ac96ecc2c0dc2b11d8f3f82935bd8f62c4f51593bc3b3",
+    "test.parquet": "cc415558cc96630e23e5a38e84632947d64a97e952336b226d439766cf4fa544",
+    "TUBerlin_README.md": "34f625055edc4444181aad23477d8ba1d423591e30b2ae9e5a28eded101d912d"
+  },
+  "sampling_rule": "All independently collected sketches in the exact shared classes from both mirror partitions; no external examples used for training or tuning.",
+  "included_classes": [
+    "airplane",
+    "apple",
+    "bicycle",
+    "cat",
+    "dog",
+    "fish",
+    "house",
+    "tree"
+  ],
+  "model_output_labels": [
+    "airplane",
+    "apple",
+    "bicycle",
+    "car",
+    "cat",
+    "dog",
+    "fish",
+    "flower",
+    "house",
+    "tree"
+  ],
+  "levels_percent_of_resampled_points": [
+    25,
+    50,
+    75,
+    100
+  ],
+  "svg_step_raw_units": 8.0,
+  "points_per_bezier_segment_for_arc_length_approximation": 33,
+  "model_weights_sha256": {
+    "cnn": "171296b392940f1c4a5db98c3df24ee17dd29333cb7028c6e068ddee4a7ac992",
+    "cnn_gru": "ec290a9351529d320c82cfbb78a02c2a13d6b3782dc9040854a8c19662222210"
+  },
+  "original_epochs": {
+    "cnn": 12,
+    "cnn_gru": 10
+  },
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 548
+}
