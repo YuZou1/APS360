@@ -4,9 +4,9 @@ Yu Zou · APS360 · [Reproduce the experiments](docs/REPRODUCE.md)
 
 ## Introduction
 
-This project asks whether a model can guess what someone is drawing before the sketch is finished. In a drawing game with a speed bonus, two players might both get the answer right, but the one who recognizes it sooner earns more points. Guessing sooner is also harder because there are fewer clues. For example, the first quarter of the cat drawing below shows only part of the outline, while the whiskers that make it easier to recognize appear later. I wanted to see whether an AI model could learn to recognize a drawing while someone is still working on it.
+In a drawing game that awards bonus points for speed, two players can both get the answer right, but the one who recognizes the drawing first gets more points. I wanted to see how soon a model could make a correct guess when it has as little to go on as the cat sketch below: at 25%, only part of the outline is visible, and the whiskers appear later. Another player might draw the ears or whiskers first, so the model cannot count on seeing the same clue early in every sketch.
 
-Since people can start a cat drawing in different ways, a hard-coded rule like looking for whiskers will miss sketches where those lines come later or never appear. Machine learning could help by picking up patterns in the image and the stroke order to make more accurate guesses. A convolutional neural network (CNN) can learn from labelled examples which shapes tend to appear together, while a gated recurrent unit (GRU) can use the order in which the lines were drawn. To see what the movement sequence adds, I compare a CNN that sees only the image with a model that uses both a CNN and a GRU. Both rank the same ten categories and return their top three guesses for the drawing so far.
+That variety is why I used deep learning: a convolutional neural network (CNN) can learn from labelled examples which shapes tend to appear together, while a gated recurrent unit (GRU) can use the order in which the lines were drawn. To see whether the movement sequence helps, I compare a CNN that sees only the image with a CNN–GRU that also reads the pen movements, and at each stage both models rank the same ten categories and return their top three guesses.
 
 ```mermaid
 flowchart TD
@@ -28,15 +28,15 @@ Tirkaz et al. [6] studied how early hand-drawn symbols could be recognized, whil
 
 ## Data Processing
 
-Google's Quick, Draw! archives record pen movements in the order they were made, so I could build both inputs from the same drawings [3, 4]. I used ten categories: airplane, apple, bicycle, car, cat, dog, fish, flower, house, and tree. To keep the classes balanced and make the sample reproducible, I shuffled each category within its original split with seed 360 and saved the source indices, then used the first 2,000 training and 300 validation drawings per class, keeping the official test split separate. An accepted drawing had at least four points, three finite values per point, valid pen flags, and at least one nonzero segment drawn with the pen down. The middle half of the training sketches had 41 to 72 points, with a median of 55.
+Google's Quick, Draw! archives record pen movements in the order they were made, so I could build both inputs from the same drawings [3, 4]. I used ten categories: airplane, apple, bicycle, car, cat, dog, fish, flower, house, and tree. To keep the classes balanced and make the sample reproducible, I shuffled each category within its original split with seed 360 and saved the source indices, then used the first 2,000 training and 300 validation drawings per class, keeping the official test split separate. I screened out malformed records and kept drawings with at least four points and a visible line. The middle half of the training sketches had 41 to 72 points, with a median of 55.
 
-To make partial sketches, I kept the first 25%, 50%, 75%, or 100% of the recorded points, rounding down to a whole number, then added up the pen movements to recover the visible coordinates. Each view was centered on a 64 × 64 grayscale canvas and scaled based on the size of the visible drawing relative to the canvas. Since connecting points across a pen lift would add a line the player never drew, the renderer breaks its two-pixel lines at each lift, and the sequence marks the same breaks. The sequence keeps the (Δx, Δy) offsets in the scaled coordinates, divided by 63, along with the pen-lift flag. Both inputs use only the points visible at that stage, so the scale of an early view gives away nothing about the later strokes.
+To simulate an unfinished sketch, I kept the first 25%, 50%, 75%, or 100% of the recorded points and used them to make a 64 × 64 grayscale image and a matching sequence of pen movements. I kept the breaks between strokes and scaled each view using only the points visible at that stage, so later strokes could not affect either input.
 
 ![A cat sketch at four stages, from 14 visible points to all 56 points](report_assets/drawing-progress.png)
 
 *One cat drawing from the training split at four stages. Percentages refer to recorded points from the start of the drawing; they measure neither elapsed time nor the number of finished strokes.*
 
-For a test from a different source, I used 640 TU-Berlin sketches [2], 80 per shared category. I left out car and flower because TU-Berlin uses narrower labels for them, but the models still predicted over all ten classes. I sampled the original SVG strokes in order, about every eight coordinate units, keeping the endpoints and pen lifts. I then applied the same four completion levels and preprocessing to the resampled points.
+For a test from a different source, I used 640 TU-Berlin sketches [2], 80 per shared category. I left out car and flower because TU-Berlin uses narrower labels for them, but the models still predicted over all ten classes. I reconstructed the drawing sequence from the SVG strokes and prepared each sketch at the same four completion levels.
 
 | Split | Per class | Total |
 | --- | ---: | ---: |
@@ -51,7 +51,7 @@ Each validation and test sketch contributes four views, all within the same spli
 
 The baseline sees only the 64 × 64 image, inverted and scaled to [0, 1], so it gives a reference for what the model can guess from the shape on the canvas. Each block uses a zero-padded 3 × 3 convolution with stride 1, ReLU, and 2 × 2 max pooling with stride 2, with the number of output channels growing from 16 to 32 to 64 across the three blocks. Global average pooling reduces the last feature maps to 64 values, which pass through a fully connected ReLU layer with 128 units to produce ten category scores. In total, the CNN has 32,906 trainable parameters.
 
-The second model keeps the same image encoder design and adds a single unidirectional GRU with three inputs per point and 64 hidden units. Since sketches vary in length, the model takes the GRU state at the last real point, before any padding, and joins it with the 64 image features. The 128 values then pass through the same classifier design, bringing the total to 54,346 trainable parameters.
+The second model keeps the same image encoder and adds a single unidirectional GRU with three inputs per point and 64 hidden units. The GRU summarizes the sequence up to the last visible point, and the model joins this summary with the 64 features from the image before passing them to the classifier. This brings the total to 54,346 trainable parameters.
 
 ## Quantitative Results
 
@@ -78,11 +78,11 @@ Top-1 counts a correct first guess; top-3 counts the correct category in the fir
 
 On Quick, Draw!, adding the GRU raised mean top-1 accuracy from 65.08% to 70.42% (5.34 percentage points; 95% CI: 4.65–6.00, using 2,000 paired resamples within class). It gained 4.08 points at 25% (95% CI: 2.98–5.22) and 7.52 on full sketches. At 25%, restricting Quick, Draw! to the eight shared classes still gave a 4.73-point gain. On TU-Berlin, the GRU instead lagged by 5.94 points (95% CI for the drop: 2.50–9.69).
 
-On Quick, Draw!, I shuffled the movement and pen-lift tuples after the first point, keeping the image, sequence length, and tuples unchanged. Top-1 fell from 52.36% to 45.38% at 25% and from 82.26% to 68.84% at 100%. Order mattered to the trained model, although it had not been trained on shuffled sequences.
+To check whether the trained model used stroke order, I shuffled the recorded steps after the first point while keeping the image and the number of steps the same. On Quick, Draw!, top-1 accuracy fell from 52.36% to 45.38% at 25% completion and from 82.26% to 68.84% on full sketches. The model was sensitive to the order, although it had never been trained on shuffled sequences.
 
 ## Qualitative Results
 
-To see what the difference looks like on individual drawings, I sorted the test set by category and index and took the first example where CNN–GRU missed at 25% but got it right at 50%, while the CNN was wrong at 50%. I then took the first example from another category where the CNN was right at 50% and CNN–GRU was wrong at all three stages shown. The two cases show a guess the GRU helped and one it did not.
+To compare individual guesses, I took the first test sketch, ordered by category and index, where CNN–GRU went from a wrong guess at 25% to the right one at 50% and the CNN missed at that stage. From a different category, I took the first sketch where the CNN was right at 50% and CNN–GRU missed at all three stages shown. The examples below show where the extra input helped and where it did not.
 
 ![An airplane sketch at 25%, 50%, and 100% completion](report_assets/airplane.png)
 
@@ -104,7 +104,7 @@ When the airplane's upper outline appears at 50%, CNN–GRU moves *airplane* to 
 
 At 25% on Quick, Draw!, CNN–GRU puts the right label in its top three 80.42% of the time, though its first guess is right only about half the time. A short list may be more useful than a single guess. The top guess is right for 80.6% of apples and 16.4% of cats; the model calls 152 of the 500 early cat sketches *apple*, when a rounded outline may be all it has.
 
-Point spacing helps explain the drop on TU-Berlin. After resampling, its sketches had a median of 268.5 points, compared with 55 for the Quick, Draw! training set. The GRU can see the same motion as many more, smaller steps. In a follow-up on the same test sketches, I kept the visible prefixes, input images, and weights fixed, but fed the GRU every fifth point of each stroke, retaining endpoints and pen lifts. At 25%, top-1 rose from 47.34% to 57.19% (9.84 points; paired 95% CI: 6.40–13.59). The CNN also fell from 71.0% on Quick, Draw! to 43.3% on TU-Berlin for complete sketches in the same eight classes, so spacing in the GRU input cannot explain the whole drop.
+Point spacing may explain part of the drop on TU-Berlin: its sketches had a median of 268.5 points after resampling, compared with 55 in the Quick, Draw! training set, so the GRU may see a similar stroke as many more, smaller steps. To check this, I kept the same visible sketches, images, and model weights, but gave the GRU a sparser sequence by keeping every fifth point within each stroke while keeping the start and end of each stroke. At 25% completion, top-1 accuracy rose from 47.34% to 57.19% (9.84 points; paired 95% CI: 6.40–13.59). The CNN also fell from 71.0% on Quick, Draw! to 43.3% on TU-Berlin for complete sketches in the same eight classes, so point spacing in the GRU input cannot explain the whole drop.
 
 Training on shuffled sequences or on complete sketches alone could test the value of stroke order and partial input, respectively. A live test could update guesses after each stroke and compare the time to the first correct answer under the game's speed bonus.
 
