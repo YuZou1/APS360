@@ -11,9 +11,9 @@ import numpy as np
 import pyarrow.parquet as pq
 import torch
 
-from evaluate_tu_berlin import from_svg, paired, EXPECTED
-from prepare_sketches import CLASSES, LEVELS
-from train_sketch_models import SketchClassifier, prepare, evaluate
+from scripts.evaluate_tu_berlin import from_svg, paired, EXPECTED
+from src.prepare_sketches import CLASSES, LEVELS
+from src.sketch_models import SketchClassifier, prepare, evaluate
 
 
 def thin(seq, every):

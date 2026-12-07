@@ -14,8 +14,8 @@ from svgpathtools import parse_path
 import torch
 import yaml
 
-from prepare_sketches import CLASSES, LEVELS, valid
-from train_sketch_models import SketchClassifier, evaluate, prepare
+from src.prepare_sketches import CLASSES, LEVELS, valid
+from src.sketch_models import SketchClassifier, evaluate, prepare
 
 SOURCE = 'kmewhort/tu-berlin-svgs'
 REVISION = '8a57a3124b980bf171ddeaecb5fb2b7a39374689'
