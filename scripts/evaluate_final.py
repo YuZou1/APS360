@@ -10,8 +10,8 @@ from collections import Counter
 import numpy as np
 import torch
 
-from prepare_sketches import CLASSES, LEVELS, valid, format_prefix
-from train_sketch_models import SketchClassifier, prepare, evaluate
+from src.prepare_sketches import CLASSES, LEVELS, valid, format_prefix
+from src.sketch_models import SketchClassifier, prepare, evaluate
 
 
 def digest(stroke):
