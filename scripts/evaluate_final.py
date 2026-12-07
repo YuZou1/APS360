@@ -92,9 +92,11 @@ def pick_examples(records, a, b, output):
                  and b[k[0], k[1], 100][0] != k[0]
                  and (gain is None or k[0] != gain[0])), None)
     cases = []
-    for idx, key in enumerate([gain, loss]):
+    for key in (gain, loss):
         if key is None:
             continue
+        # The figure builder numbers saved cases by their position in this list.
+        idx = len(cases)
         name, row, _ = key
         item = {'name': name, 'test_index': row, 'views': {}}
         for level in (25, 50, 100):

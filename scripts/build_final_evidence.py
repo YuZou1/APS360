@@ -79,7 +79,7 @@ def build(development, test, output):
             guesses = [case['views'][str(level)][name][0] for level in (25, 50, 100)]
             out.append(title + ' & ' + ' & '.join(
                 rf'\textbf{{{g}}}' if g == label else g for g in guesses) + r' \\')
-        if idx == 0:
+        if idx + 1 < len(result['cases']):
             out.append(r'\addlinespace[4pt]\midrule\addlinespace[3pt]')
     (output / 'final_cases.tex').write_text(
         r'\begin{tabular}{@{}lccc@{}}'+'\n'+r'\toprule'+'\n'
