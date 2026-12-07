@@ -1,6 +1,6 @@
 # Final Report: Early Sketch Recognition Using Image and Stroke Features
 
-Yu Zou · APS360 · [Reproduce the experiments](REPRODUCE.md)
+Yu Zou · APS360 · [Reproduce the experiments](docs/REPRODUCE.md)
 
 ## Introduction
 
@@ -111,6 +111,17 @@ Training on shuffled sequences or on complete sketches alone could test the valu
 ## Ethical Considerations
 
 People with different drawing conventions or motor abilities may draw the same object in different ways, and class accuracy alone cannot show whether the model works equally well for them. Since it also has to place unfamiliar objects in one of its ten categories, the game should present its guesses as suggestions and save drawings only with the player's consent.
+
+## Repository Guide
+
+| Folder | Contents |
+| --- | --- |
+| [`src/`](src) | Sketch preprocessing and the shared CNN and CNN–GRU code |
+| [`scripts/`](scripts) | Commands to prepare the data, train, evaluate, and regenerate figures |
+| [`data/`](data) | The saved Quick, Draw! training and validation sample indices |
+| [`results/`](results) | The recorded Quick, Draw! and TU-Berlin metrics and test protocol |
+| [`docs/`](docs) | Reproduction instructions and the external test setup |
+| [`report_assets/`](report_assets) | Figures shown in this report |
 
 ## References
 

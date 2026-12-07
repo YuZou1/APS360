@@ -1,6 +1,7 @@
 __pycache__/
 *.py[cod]
 .venv/
-quickdraw/
-rerun*/
+/data/quickdraw/
+/data/tu_berlin/
+/rerun*/
 *.npz
