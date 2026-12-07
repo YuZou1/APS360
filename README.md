@@ -98,7 +98,7 @@ To compare individual guesses, I took the first test sketch, ordered by category
 | CNN | car | **bicycle** | **bicycle** |
 | CNN–GRU | car | car | dog |
 
-When the airplane's upper outline appears at 50%, CNN–GRU moves *airplane* to first place, while the CNN switches to *car*. The bicycle goes the other way: the CNN gets it right once the two wheels appear, but CNN–GRU guesses *car* at that stage and *dog* when the drawing is complete, even though *bicycle* stays second throughout.
+When the airplane's upper outline appears at 50%, CNN–GRU moves *airplane* to first place, while the CNN switches to *car*. The bicycle goes the other way: the CNN gets it right once the two wheels appear, but CNN–GRU guesses *car* at that stage and *dog* when the drawing is complete, even though *bicycle* stays second throughout. CNN–GRU made more correct first guesses overall, but the CNN still did better on some drawings, and top-3 accuracy captures cases like the bicycle, where the combined model still had the right answer among its guesses.
 
 ## Discussion
 
