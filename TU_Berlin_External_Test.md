@@ -62,7 +62,7 @@ Snapshot: `8a57a3124b980bf171ddeaecb5fb2b7a39374689`.
 ## Reproduce
 
 From the repository root, use the final-report reproduction commands in the
-[README](README.md#final-report-results) to create `rerun-final/development` and
+[reproduction guide](REPRODUCE.md#quick-draw) to create `rerun-final/development` and
 `rerun-final/test`. If you already have the original APS360 final experiments
 archive, use its extracted directory for `--original` instead. Install the
 additional SVG and parquet dependencies, download the pinned data and run
