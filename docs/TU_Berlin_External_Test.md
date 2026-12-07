@@ -72,14 +72,14 @@ the evaluation:
 ref=8a57a3124b980bf171ddeaecb5fb2b7a39374689
 url="https://huggingface.co/datasets/kmewhort/tu-berlin-svgs/resolve/$ref"
 python -m pip install svgpathtools PyYAML pyarrow==19.0.1
-mkdir -p data
-curl -fL "$url/data/train-00000-of-00001-2105d48cd919977d.parquet?download=true" -o data/train.parquet
-curl -fL "$url/data/test-00000-of-00001-b19696ebe284f686.parquet?download=true" -o data/test.parquet
-curl -fL "$url/README.md" -o data/TUBerlin_README.md
-python evaluate_tu_berlin.py --data data --original rerun-final --output rerun-tu-berlin
+mkdir -p data/tu_berlin
+curl -fL "$url/data/train-00000-of-00001-2105d48cd919977d.parquet?download=true" -o data/tu_berlin/train.parquet
+curl -fL "$url/data/test-00000-of-00001-b19696ebe284f686.parquet?download=true" -o data/tu_berlin/test.parquet
+curl -fL "$url/README.md" -o data/tu_berlin/TUBerlin_README.md
+python -m scripts.evaluate_tu_berlin --data data/tu_berlin --original rerun-final --output rerun-tu-berlin
 ```
 
 The script writes a manifest with each sketch’s mirror location and SVG hash,
-and predictions for all four views. The recorded [metrics](tu_berlin_metrics.json)
-and [protocol](tu_berlin_protocol.json) describe the reported run. The dataset
+and predictions for all four views. The recorded [metrics](../results/tu_berlin/tu_berlin_metrics.json)
+and [protocol](../results/tu_berlin/tu_berlin_protocol.json) describe the reported run. The dataset
 is not redistributed here.
