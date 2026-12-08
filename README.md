@@ -36,7 +36,7 @@ To simulate an unfinished sketch, I kept the first 25%, 50%, 75%, or 100% of the
 
 *One cat drawing from the training split at four stages. Percentages refer to recorded points from the start of the drawing; they measure neither elapsed time nor the number of finished strokes.*
 
-For a test from a different source, I used 640 TU-Berlin sketches [2], 80 per shared category. I left out car and flower because TU-Berlin uses narrower labels for them, but the models still predicted over all ten classes. I reconstructed the drawing sequence from the SVG strokes and prepared each sketch at the same four completion levels.
+To check whether the models could generalize beyond Quick, Draw!, I also tested them on 640 independently collected TU-Berlin sketches [2], 80 per shared category. I left out car and flower because TU-Berlin uses narrower labels for them, but the models still predicted over all ten classes. I reconstructed the drawing sequence from the SVG strokes and prepared each sketch at the same four completion levels.
 
 | Split | Per class | Total |
 | --- | ---: | ---: |
